@@ -1,15 +1,17 @@
 import { strict as assert } from "node:assert";
-import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { runInNewContext } from "node:vm";
 
-const script = await readFile(new URL("./app.js", import.meta.url), "utf8");
+const appUrl = new URL("./app.js", import.meta.url);
+const delay = (milliseconds) =>
+  new Promise((resolve) => setTimeout(resolve, milliseconds));
 
 class Element {
   constructor(tagName) {
     this.tagName = tagName;
     this.children = [];
     this.textContent = "";
+    this.value = "";
+    this.listeners = {};
   }
 
   append(...children) {
@@ -27,26 +29,42 @@ class Element {
   set innerHTML(value) {
     throw new Error("innerHTML must not be used");
   }
+
+  before(...children) {
+    this.beforeChildren = children;
+  }
+
+  addEventListener(type, listener) {
+    this.listeners[type] = listener;
+  }
 }
 
 async function render(fetch) {
   const list = new Element("ul");
   const message = new Element("p");
+  const search = new Element("input");
+  const reset = new Element("button");
   const errors = [];
   const document = {
     querySelector(selector) {
-      return { "#products": list, "#message": message }[selector];
+      return {
+        "#products": list,
+        "#message": message,
+        "#search": search,
+        "#reset": reset,
+      }[selector];
     },
     createElement(tagName) {
       return new Element(tagName);
     },
   };
-  await runInNewContext(script, {
-    document,
-    fetch,
-    console: { error: (...args) => errors.push(args) },
-  });
-  return { list, message, errors };
+  globalThis.document = document;
+  globalThis.fetch = fetch;
+  globalThis.console = { error: (...args) => errors.push(args) };
+
+  await import(`${appUrl.href}?test=${Date.now()}-${Math.random()}`);
+  await delay(10);
+  return { list, message, search, reset, errors };
 }
 
 function response(data) {
@@ -89,6 +107,31 @@ test("유효한 가격의 상품만 표시하고 상품명이 있는 버튼을 �
   assert.equal(second.children[1].children[1].textContent, "<상품>");
   assert.equal(second.children[1].children[2].textContent, "0원");
   assert.equal(second.children[1].children[3].textContent, "<상품> 담기");
+});
+
+test("검색어로 원본 목록을 필터링하고 초기화한다", async () => {
+  const { list, message, search, reset } = await render(response([
+    { id: "P01", name: "머그컵", price: 12000 },
+    { id: "P02", name: "에코백", price: 18000 },
+  ]));
+
+  search.value = "에코";
+  search.listeners.input();
+  assert.equal(list.children.length, 1);
+  assert.equal(list.children[0].children[1].children[1].textContent, "에코백");
+
+  search.value = "없는상품";
+  search.listeners.input();
+  assert.equal(list.children.length, 0);
+  assert.equal(
+    message.textContent,
+    "검색 결과가 없습니다. 검색 초기화를 눌러 전체 상품을 보세요."
+  );
+
+  reset.listeners.click();
+  assert.equal(search.value, "");
+  assert.equal(message.textContent, "");
+  assert.equal(list.children.length, 2);
 });
 
 test("네트워크와 JSON 읽기 오류를 안내하고 기록한다", async () => {
