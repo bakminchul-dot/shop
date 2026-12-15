@@ -1,5 +1,5 @@
 import { filterProducts } from "./search.js";
-import { addItem, setQuantity, removeItem } from "./cart.js";
+import { addItem, setQuantity, removeItem, summarize } from "./cart.js";
 
 const productList = document.querySelector("#products");
 let message = document.querySelector("#message");
@@ -102,7 +102,14 @@ function renderCart() {
   }
 
   if (summary) {
-    summary.textContent = "";
+    const { subtotal, shipping, payable } = summarize(
+      state.cart,
+      originalProducts
+    );
+    summary.textContent =
+      `소계 ${priceFormatter.format(subtotal)}원 · ` +
+      `배송비 ${priceFormatter.format(shipping)}원 · ` +
+      `합계 ${priceFormatter.format(payable)}원`;
   }
 
   const items = state.cart.map((item) => {
@@ -130,7 +137,10 @@ function renderCart() {
     quantity.step = "1";
     quantity.value = String(item.quantity);
     quantity.addEventListener("change", () => {
-      update(() => setQuantity(state.cart, item.productId, Number(quantity.value)));
+      update(
+        () => setQuantity(state.cart, item.productId, Number(quantity.value)),
+        quantity
+      );
     });
 
     const remove = document.createElement("button");
@@ -147,7 +157,7 @@ function renderCart() {
   cartList.replaceChildren(...items);
 }
 
-function update(change) {
+function update(change, quantityInput) {
   try {
     state.cart = change();
     setMessage("");
@@ -158,6 +168,9 @@ function update(change) {
     setMessage(
       `허용되지 않는 수량: ${value} (1~99 사이의 정수만 입력할 수 있습니다)`
     );
+    if (quantityInput) {
+      quantityInput.value = "1";
+    }
   }
 }
 
