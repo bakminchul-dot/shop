@@ -1,5 +1,10 @@
 const productList = document.querySelector("#products");
 let message = document.querySelector("#message");
+const photos = {
+  P01: { src: "images/mug_photo.png", alt: "파란색 머그컵" },
+  P02: { src: "images/pouch_photo.png", alt: "노란색 지퍼 파우치" },
+  P03: { src: "images/desk_scene.png", alt: "남색 노트" },
+};
 const priceFormatter = new Intl.NumberFormat("ko-KR");
 
 if (!message) {
@@ -15,9 +20,7 @@ function setMessage(text) {
 
 function createProductCard(product) {
   const item = document.createElement("li");
-
-  const card = document.createElement("article");
-  card.className = "product-card";
+  item.className = "product-card";
 
   const image = document.createElement("div");
   image.className = "product-image";
@@ -26,12 +29,23 @@ function createProductCard(product) {
   number.className = "product-number";
   number.textContent = product.id ?? "";
 
-  const icon = document.createElement("span");
-  icon.className = "product-icon";
-  icon.textContent = "✳";
-  icon.setAttribute("aria-hidden", "true");
-
-  image.append(number, icon);
+  image.append(number);
+  const photo = Object.prototype.hasOwnProperty.call(photos, product.id)
+    ? photos[product.id]
+    : null;
+  if (photo) {
+    const picture = document.createElement("img");
+    picture.className = "product-photo";
+    picture.src = photo.src;
+    picture.alt = photo.alt;
+    image.append(picture);
+  } else {
+    const icon = document.createElement("span");
+    icon.className = "product-icon";
+    icon.textContent = "✳";
+    icon.setAttribute("aria-hidden", "true");
+    image.append(icon);
+  }
 
   const detail = document.createElement("div");
   detail.className = "product-detail";
@@ -53,8 +67,7 @@ function createProductCard(product) {
   button.textContent = `${product.name} 담기`;
 
   detail.append(category, name, price, button);
-  card.append(image, detail);
-  item.append(card);
+  item.append(image, detail);
   return item;
 }
 
@@ -91,7 +104,7 @@ async function loadProducts() {
     productList.replaceChildren(...validProducts.map(createProductCard));
   } catch (error) {
     console.error("상품 데이터를 불러오는 중 오류가 발생했습니다.", error);
-    setMessage("상품 데이터를 불러오지 못했습니다.");
+    setMessage("상품 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.");
   }
 }
 
