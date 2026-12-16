@@ -3,6 +3,7 @@ import { addItem, setQuantity, removeItem, summarize } from "./cart.js";
 import { loadCart, saveCart } from "./storage.js";
 
 const productList = document.querySelector("#products");
+const productCount = document.querySelector("#count");
 let message = document.querySelector("#message");
 const searchInput = document.querySelector("#search");
 const resetButton = document.querySelector("#reset");
@@ -86,6 +87,9 @@ function createProductCard(product) {
 
 function renderProducts(products) {
   productList.replaceChildren(...products.map(createProductCard));
+  if (productCount) {
+    productCount.textContent = `상품 ${products.length}개`;
+  }
 }
 
 function renderCart() {
@@ -211,7 +215,7 @@ if (resetButton && searchInput) {
 
 async function loadProducts() {
   setMessage("");
-  productList.replaceChildren();
+  renderProducts([]);
 
   try {
     const response = await fetch("./products.json");
