@@ -1,0 +1,61 @@
+const makeProduct = (
+  id,
+  name,
+  price,
+  category,
+  image,
+  description,
+  options = {}
+) => ({
+  id,
+  name,
+  price,
+  originalPrice: options.originalPrice ?? price,
+  category,
+  tags: options.tags ?? [category, name],
+  image,
+  description,
+  stock: options.stock ?? 24,
+  isBest: options.isBest ?? false,
+  isNew: options.isNew ?? false,
+  rating: options.rating ?? 4.8,
+  reviewCount: options.reviewCount ?? 12,
+  colors: options.colors ?? ["크림", "민트", "라벤더"],
+});
+
+export const categories = [
+  "필기류",
+  "노트·다이어리",
+  "꾸미기·스티커",
+  "파우치·수납",
+  "선물세트",
+  "말랑이·소품",
+];
+
+// 여기만 바꾸면 기본 상품을 추가할 수 있어요.
+export const products = [
+  makeProduct("ST001", "구름 샤프 0.5mm", 3500, "필기류", "images/sharp-cloud.jpg", "가벼운 필기감으로 매일 쓰기 좋은 샤프예요.", { tags: ["샤프", "필기", "구름"], originalPrice: 4200, isBest: true, colors: ["크림", "민트"] }),
+  makeProduct("ST002", "복숭아 젤펜", 1800, "필기류", "images/under-pen-3.jpg", "부드럽게 써지는 0.5mm 젤펜이에요.", { tags: ["볼펜", "젤펜", "복숭아"], isBest: true, isNew: true, colors: ["핑크", "민트", "라벤더"] }),
+  makeProduct("ST003", "라벤더 듀얼 형광펜", 2400, "필기류", "images/highlighter-6.jpg", "두 가지 굵기로 중요한 부분을 표시해요.", { tags: ["형광펜", "필기", "공부"], originalPrice: 3000, colors: ["라벤더", "옐로우"] }),
+  makeProduct("ST004", "밤하늘 지우개 연필 세트", 4900, "필기류", "images/under-eraser-2.jpg", "연필과 지우개를 한 번에 챙기는 작은 세트예요.", { tags: ["연필", "지우개", "세트"], isNew: true }),
+  makeProduct("ST005", "하루 한 장 스터디 플래너", 8900, "노트·다이어리", "images/planner-daily.jpg", "하루의 할 일을 한눈에 정리하는 플래너예요.", { tags: ["플래너", "공부", "스터디"], originalPrice: 9900, isBest: true, isNew: true }),
+  makeProduct("ST006", "모눈 종이 노트", 6500, "노트·다이어리", "images/desk_scene.png", "생각과 낙서를 자유롭게 담는 모눈 노트예요.", { tags: ["노트", "모눈", "필기"], isBest: true, colors: ["크림", "민트"] }),
+  makeProduct("ST007", "새벽 별빛 다이어리", 12800, "노트·다이어리", "images/gift-graduation.jpg", "천천히 기록하기 좋은 날짜 없는 다이어리예요.", { tags: ["다이어리", "기록", "별"], originalPrice: 15000 }),
+  makeProduct("ST008", "체크인 단어장", 3900, "노트·다이어리", "images/gift-couple-2.jpg", "외우고 싶은 단어를 간편하게 적어 보세요.", { tags: ["단어장", "공부", "암기"], isNew: true }),
+  makeProduct("ST009", "작은 정원 스티커 팩", 4200, "꾸미기·스티커", "images/sticker-cloud.jpg", "노트와 다이어리를 꾸미는 식물 스티커예요.", { tags: ["스티커", "다꾸", "꽃"], originalPrice: 5000, isBest: true }),
+  makeProduct("ST010", "파스텔 마스킹테이프", 3200, "꾸미기·스티커", "images/masking-3.jpg", "종이를 가볍게 꾸미고 붙일 수 있어요.", { tags: ["마스킹테이프", "다꾸", "파스텔"], isNew: true }),
+  makeProduct("ST011", "오늘의 기분 메모패드", 2800, "꾸미기·스티커", "images/under-memo-4.jpg", "짧은 메모와 오늘의 기분을 남겨 보세요.", { tags: ["메모", "메모패드", "꾸미기"] }),
+  makeProduct("ST012", "반짝 책갈피 키링", 6800, "꾸미기·스티커", "images/under-bookmark-3.jpg", "책 사이와 가방에 달아 두는 작은 포인트예요.", { tags: ["책갈피", "키링", "별"], originalPrice: 7800 }),
+  makeProduct("ST013", "바람 말랑 펜 파우치", 9500, "파우치·수납", "images/pouch-malang.jpg", "필기구를 폭신하게 담아 주는 파우치예요.", { tags: ["파우치", "필통", "말랑"], originalPrice: 11000, isBest: true, colors: ["크림", "민트", "핑크"] }),
+  makeProduct("ST014", "민트 데일리 파우치", 11900, "파우치·수납", "images/pouch_photo.png", "작은 소지품까지 깔끔하게 정리해요.", { tags: ["파우치", "수납", "데일리"], colors: ["민트", "라벤더"] }),
+  makeProduct("ST015", "투명 파일 세트", 3500, "파우치·수납", "images/under-ruler-clip.jpg", "수업 자료를 종류별로 정리하는 파일 세트예요.", { tags: ["파일", "정리", "수납"], isNew: true }),
+  makeProduct("ST016", "책상 위 미니 정리함", 14900, "파우치·수납", "images/gift-desk-deco.jpg", "자주 쓰는 작은 문구를 한곳에 모아 둬요.", { tags: ["정리함", "책상", "수납"], originalPrice: 17000 }),
+  makeProduct("ST017", "새학기 첫걸음 세트", 19800, "선물세트", "images/gift-new-semester.jpg", "새로운 시작에 필요한 문구를 골라 담았어요.", { tags: ["새학기", "선물", "세트"], originalPrice: 23000, isBest: true }),
+  makeProduct("ST018", "시험 응원 키트", 14900, "선물세트", "images/gift-exam-cheer.jpg", "시험을 앞둔 친구에게 응원을 전해요.", { tags: ["시험", "응원", "선물"], isNew: true }),
+  makeProduct("ST019", "생일 축하 문구 꾸러미", 24900, "선물세트", "images/gift-birthday.jpg", "기록을 좋아하는 사람을 위한 선물 묶음이에요.", { tags: ["생일", "선물", "세트"], originalPrice: 28000, isBest: true }),
+  makeProduct("ST020", "선물하기 좋은 필기 세트", 17500, "선물세트", "images/gift-pen-premium.jpg", "매일 손에 잡히는 필기 도구를 모았어요.", { tags: ["필기", "선물", "세트"], originalPrice: 19900 }),
+  makeProduct("ST021", "복숭아 말랑이 키링", 5900, "말랑이·소품", "images/keyring-malang.jpg", "가방에 달고 만지작거리기 좋은 말랑이예요.", { tags: ["말랑이", "키링", "복숭아"], isBest: true, colors: ["핑크", "크림"] }),
+  makeProduct("ST022", "별빛 펜꾸 비즈 세트", 7200, "말랑이·소품", "images/gift-dakku.jpg", "펜을 내 취향대로 꾸미는 작은 비즈 세트예요.", { tags: ["펜꾸", "비즈", "꾸미기"], originalPrice: 8500 }),
+  makeProduct("ST023", "구름 키캡 키링", 6500, "말랑이·소품", "images/gift-goodluck.jpg", "가방 지퍼에 달아 두는 폭신한 구름 키링이에요.", { tags: ["키캡", "키링", "구름"], stock: 0, isNew: true }),
+  makeProduct("ST024", "말랑 책상 친구 세트", 9900, "말랑이·소품", "images/gift-healing.jpg", "공부하는 책상에 작은 즐거움을 더해요.", { tags: ["말랑이", "책상", "소품"], originalPrice: 11900 }),
+];

@@ -30,6 +30,10 @@ test('저장한 장바구니를 그대로 복원', () => {
   });
 });
 
+test('장바구니는 baram_cart 키로 저장', () => {
+  assert.equal(STORAGE_KEY, 'baram_cart');
+});
+
 test('저장값이 없으면 빈 장바구니', () => {
   assert.deepEqual(loadCart(fakeStorage(), products), {
     cart: [],

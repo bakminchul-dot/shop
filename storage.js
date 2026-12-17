@@ -1,6 +1,6 @@
 import { isValidQuantity } from './cart.js';
 
-export const STORAGE_KEY = 'baram-cart';
+export const STORAGE_KEY = 'baram_cart';
 
 export function saveCart(storage, cart) {
   storage.setItem(STORAGE_KEY, JSON.stringify(cart));

@@ -18,6 +18,15 @@ test("앞뒤 공백이 있어도 일치하는 상품을 찾음", () => {
   assert.equal(result[0].id, "P01");
 });
 
+test("상품명뿐 아니라 태그에서도 검색", () => {
+  const result = filterProducts(
+    [{ id: "ST01", name: "하루 기록장", tags: ["다이어리", "플래너"] }],
+    "플래너"
+  );
+  assert.equal(result.length, 1);
+  assert.equal(result[0].id, "ST01");
+});
+
 test("일치하는 상품이 없으면 빈 배열", () => {
   assert.deepEqual(filterProducts(products, "우산"), []);
 });

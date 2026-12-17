@@ -14,7 +14,14 @@ export function filterProducts(products, text) {
       return false;
     }
 
-    return typeof product.name === "string"
-      && product.name.toLowerCase().includes(query);
+    const searchableText = [
+      product.name,
+      ...(Array.isArray(product.tags) ? product.tags : []),
+    ]
+      .filter((value) => typeof value === "string")
+      .join(" ")
+      .toLowerCase();
+
+    return searchableText.includes(query);
   });
 }
